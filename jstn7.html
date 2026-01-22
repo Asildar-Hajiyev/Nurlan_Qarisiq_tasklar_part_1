@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 >Tehsil ve Icare Secimi</h2>
+    <label for="yas">Yasinizi daxil edin : </label>
+    <input type="number" id="yas" style="margin-bottom: 10px;">
+    <br >
+    <h4 style="margin-bottom: 10px;">Tehsil Seviyyesini Secin:</h4>
+    <br>
+    <input id="mekteb" type="radio" name="rehsil">
+    <label for="mekteb">Orta Mekteb</label>
+   
+    <input id="bakalavr" type="radio" name="rehsil">
+    <label for="bakalavr">Bakalavr</label>
+
+    <input id="magistr" type="radio" name="rehsil">
+    <label for="magistr">Magistr</label>
+
+    <input id="doctor" type="radio" name="rehsil">
+    <label for="doctor">Doktorantura</label>
+
+    <br>
+
+    <h4 style="margin-bottom: 10px;">Icare novunu secin:</h4>
+    <br>
+    <input id="ev" type="radio" name="icare">
+    <label for="ev">Ev</label>
+   
+    <input id="ofis" type="radio" name="icare">
+    <label for="ofis">Ofis</label>
+
+    <input id="avtomobil" type="radio" name="icare">
+    <label for="avtomobil">Avtomobil</label>
+ 
+    <br>
+
+    <h4 style="margin-bottom: 10px;">Icarenin teklif olundugu bolge:</h4>
+    <br>
+    <input id="seher" type="radio" name="bolge">
+    <label for="seher">Seher merkezi</label>
+   
+    <input id="kend" type="radio" name="bolge">
+    <label for="kend">kenar bolge</label>
+
+    <br>
+    <br>
+
+    <strong >Elave esyalar teleb olunurmu?</strong>
+    <input id="elave" type="checkbox"><label for="elave">(Mebel, Kondisoner, Paltaryuyan)</label>
+
+    <br>
+    <br>
+    <button onclick="yoxla()">Yoxla</button>
+
+    <br>
+    <br>
+    <h2 id="msj"></h2>
+
+
+    <script>
+        function yoxla(){
+            let yas = Number(document.getElementById('yas').value)
+            let mekteb = document.getElementById('mekteb').checked
+            let bakalavr = document.getElementById('bakalavr').checked
+            let magistr = document.getElementById('magistr').checked
+            let doctor = document.getElementById('doctor').checked
+            let ev = document.getElementById('ev').checked
+            let ofis = document.getElementById('ofis').checked
+            let avtomobil = document.getElementById('avtomobil').checked
+            let seher = document.getElementById('seher').checked
+            let kend = document.getElementById('kend').checked
+            let elave = document.getElementById('elave').checked
+            let msj = document.getElementById('msj')
+
+            // Nurlan Helpp
+
+            if(yas<18){
+                msj.innerHTML = `Sizin yasiniz 18-den kicikdir,Yalniz seher merkezinde icareler teklif olunur `
+            }
+            else if(mekteb && bakalavr && magistr && doctor && ev && ofis && avtomobil){
+                  msj.innerHTML = `Ofis icaresi teklif olunur,Qiymet orta`
+            }
+            else if((seher && kend) && elave){
+                msj.innerHTML = `Ofis icaresi teklif olunur,Qiymet orta, Elave esyalar teleb olunur, Mebel, Kondisoner, Paltaryuyan`
+
+            }
+
+            else{
+                 msj.innerHTML = `Tehsil seviyenize uygun secimler teqdim olunmur `
+            }
+
+
+        }
+
+
+    </script>
+
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input{
+            width: 200px;
+            padding: 4px;
+        }
+        button{
+             width: 200px;
+            padding: 4px;
+        }
+    </style>
+</head>
+<body>
+    <label for="re1">Bolen ededi daxil edin</label>
+    <input id="re1" type="number">
+     <label for="re2">Bolen ededi daxil edin</label>
+    <input id="re2" type="number">
+    <button onclick="yoxla()">Bolunmeyi yoxla</button>
+    <h2 id="ntc"></h2>
+
+    <script>
+        function yoxla(){
+        let re1 =document.getElementById('re1')
+        let re2 =document.getElementById('re2')
+        let ntc =document.getElementById('ntc')
+
+      
+        if(Number(re1.value)%Number(re2.value)===0){
+          ntc.innerHTML = `${re1.value} ededi ${re2.value} ededine tam bolunur `
+        }else{
+             ntc.innerHTML = `${re1.value} ededi ${re2.value} ededine tam bolunmur `
+        }
+
+
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <input id="t1" type="number">
+    <span id="s1"></span>
+    <input id="t2" type="number">
+    <span id="s2"></span>
+    <input id="t3" type="number">
+    <button onclick="ntc()">OK</button>
+
+    <script>
+        function ntc(){
+            let t1 = Number(document.getElementById('t1').value)
+            let t2 = Number( document.getElementById('t2').value)
+            let t3 = Number(document.getElementById('t3').value)
+            let s1 = document.getElementById('s1')
+            let s2 = document.getElementById('s2')
+
+            if(t1>t2){
+                s1.innerHTML = `>` 
+            }else if(t1<t2){
+                 s1.innerHTML = `<` 
+            }else{
+                s1.innerHTML = `=` 
+
+            }
+
+            if(t2>t3){
+                s2.innerHTML = `>` 
+            }else if(t2<t3){
+                s2.innerHTML = `<` 
+
+            }else{
+                s2.innerHTML = `=` 
+
+            }
+
+        }
+
+
+    </script>
+</body>
+</html>

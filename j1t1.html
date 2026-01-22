@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- tersine cevirme -->
+    <input type="text" id="msj1">
+    <button onclick="cevir()">↔</button>
+    <input type="text" id="msj2">
+<hr>
+<!-- Ayri ayriliqda vurma toplama ve ededi orta -->
+    <input type="number" id="num1">
+    <input type="number" id="num2">
+    <input type="number" id="num3">
+    <br>
+    <button onclick="topla()">+</button>
+    <h2 id="cvb1"></h2>
+    <button onclick="edediorta()">edediorta</button>
+    <h2 id="cvb2"></h2>
+    <button onclick="vurma()">x</button>
+    <h2 id="cvb3"></h2>
+<hr>
+    <!-- Hamisi bir butonda -->
+    <input type="number" id="reqem1">
+    <input type="number" id="reqem2">
+    <input type="number" id="reqem3">
+    <button onclick="tapsiriq()">OK</button>
+    <h2 id="cvb_all"></h2>
+
+
+    <script>
+
+        function cevir(){
+            let msj1 = document.getElementById('msj1')
+            let msj2 = document.getElementById('msj2')
+            let temp = msj1.value;   
+            msj1.value = msj2.value;
+            msj2.value = temp;
+        }
+        let num1 = document.getElementById('num1')
+        let num2 = document.getElementById('num2')
+        let num3 = document.getElementById('num3')
+        let cvb1 = document.getElementById('cvb1')
+        let cvb2 = document.getElementById('cvb2')
+        let cvb3 = document.getElementById('cvb3')
+        function topla(){
+           cvb1.innerHTML = `Cemi ${Number(num1.value)+Number(num2.value)+Number(num3.value)}`
+        }
+        function edediorta(){
+           cvb2.innerHTML = `Ededi ortasi ${(Number(num1.value)+Number(num2.value)+Number(num3.value))/3}`
+        }
+        function vurma(){
+           cvb3.innerHTML = `Hasil ${num1.value*num2.value*num3.value}`
+        }
+
+        function tapsiriq(){
+            let reqem1 = document.getElementById('reqem1')
+            let reqem2 = document.getElementById('reqem2')
+            let reqem3 = document.getElementById('reqem3')
+            let cvb_all = document.getElementById('cvb_all')
+
+            cvb_all.innerHTML = ` cemi : ${Number(reqem1.value)+Number(reqem2.value)+Number(reqem3.value)} - 
+            Ededi ortasi : ${(Number(reqem1.value)+Number(reqem2.value)+Number(reqem3.value))/3} -
+            Hasil: ${reqem1.value*reqem2.value*reqem3.value}
+            `
+
+        }
+
+
+    </script>
+</body>
+</html>

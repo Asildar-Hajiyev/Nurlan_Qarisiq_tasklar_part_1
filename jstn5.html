@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+
+    <h1>Sert yoxlama</h1>
+    <label for="yas">Yasinizi daxil edin</label>
+    <input id="yas" type="number" style="margin-bottom: 10px;">
+    <br>
+    <span>Hansi bilet novunu secirsiniz</span>
+    <input id="radio1" name="bilet" type="radio">VIP Bileti
+    <input id="radio2" name="bilet" type="radio">Standart Bileti
+    <br>
+    <label for="check1">Biletiniz Varmi</label>
+    <input id="check1" type="checkbox">
+    <br>
+    <label for="check2">Sexsiyyet Vesiqeniz Varmi</label>
+    <input id="check2" type="checkbox">
+    <br>
+    <button onclick="yoxla()">Yoxla</button>
+    <h2 id="ntc"></h2>
+
+    <script>
+        function yoxla(){
+            let yas = Number(document.getElementById('yas').value)
+            let radio1 = document.getElementById('radio1').checked
+            let radio2 = document.getElementById('radio2').checked
+            let check1 = document.getElementById('check1').checked
+            let check2 = document.getElementById('check2').checked
+            let ntc = document.getElementById('ntc')
+
+            if(yas<18){
+                ntc.innerHTML= `Yasiniz 18-den kicikdir. Girise icaze verilmir`
+            }                               
+            else if(yas>18 && (check1 || check2) && radio1){
+
+                ntc.innerHTML= `Vip Bilet ile kece bilersiniz`
+            }else if(yas>18 && (check1 || check2) && radio2){
+
+                ntc.innerHTML= `Standart Bilet ile kece bilersiniz`
+            }else if(yas>18 && check1 || check2){
+                ntc.innerHTML= `Zehmet olmasa Bilet novu secin`
+            }
+            else{
+                 ntc.innerHTML= `Bilet ve sexsiyyet vesiqesi teleb olunur`
+            }
+        }
+
+    </script>
+    
+</body>
+</html>

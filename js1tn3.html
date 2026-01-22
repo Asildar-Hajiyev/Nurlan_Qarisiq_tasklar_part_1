@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <label for="imtahan">Imtahan neticenizi daxil edin</label>
+    <input id="imtahan" type="number" max="100" min="0">
+    <button onclick="yoxla()">Yoxla</button>
+
+    <h2 id="ntc"></h2>
+    
+    <script>
+       function yoxla(){
+        let imtahan = document.getElementById('imtahan')
+        let ntc = document.getElementById('ntc')
+
+
+        if(Number(imtahan.value)>90){
+
+            ntc.innerHTML = `A Qiymet almisan`
+        }
+        else if(imtahan.value>80){
+              ntc.innerHTML = `B Qiymet almisan`
+        }
+         else if(imtahan.value>70){
+              ntc.innerHTML = `C Qiymet almisan`
+        }
+         else if(imtahan.value>60){
+              ntc.innerHTML = `D Qiymet almisan`
+        }
+         else if(imtahan.value>50){
+              ntc.innerHTML = `E Qiymet almisan`
+        }
+        else{
+             ntc.innerHTML = `Siz Kesilmisiniz`
+        }
+        
+    }
+        
+
+    </script>
+</body>
+</html>

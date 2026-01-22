@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div style="display: flex; align-items: center; justify-content: center; margin-top: 20px;">
+    
+    <input type="number" id="req1" style="width: 150px; padding: 10px; border-radius: 8px;">
+  <button  onclick="sual()"  id="sualhisse" style="padding: 10px; border: 1px solid black; width: 150px; text-align: center; border-radius: 8px; cursor: pointer; margin: 0 10px;">?</button>
+    <input type="number" id="req2" style="width: 150px; padding: 10px; border-radius: 8px;">
+    
+</div>
+<script>
+    function sual(){
+    let req1 = document.getElementById('req1')
+    let req2 = document.getElementById('req2')
+    let sualhisse = document.getElementById('sualhisse')
+    if(req1.value > req2.value){
+        sualhisse.innerHTML = '>' 
+    }else if(req1.value == req2.value){
+        sualhisse.innerHTML = '=' 
+    }
+    else{
+        sualhisse.innerHTML = '<' 
+    }
+    
+    }
+</script>
+</body>
+</html>

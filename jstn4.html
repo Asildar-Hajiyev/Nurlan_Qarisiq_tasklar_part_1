@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input id="manat" type="number">
+    <button onclick="yoxla()">ok</button>
+    <h2 id="msj"></h2>
+
+    <script>
+        function yoxla(){
+        let manat = Number(document.getElementById('manat').value)
+        let msj = document.getElementById('msj')
+
+       
+
+        if(manat<30){
+             let x = manat*15/100
+             let y = manat - x
+            msj.innerHTML = `${x} Manat sizin endiriminiz bu qeder teskil edir : Malin deyeri - ${y} Manat `
+        }
+        else if(manat<50){
+            let x1 = manat*.3
+            let y1 = manat - x1
+            msj.innerHTML = `${x1} Manat sizin endiriminiz bu qeder teskil edir : Malin deyeri - ${y1} Manat `
+        }
+        else if(manat<70){
+            let x2 = manat/2
+            let y2 = manat - x2
+            msj.innerHTML = `${x2} Manat sizin endiriminiz bu qeder teskil edir : Malin deyeri - ${y2} Manat `
+        }
+        else if(manat<110){
+            let x3 = manat*.7
+            let y3 = manat - x3
+            msj.innerHTML = `${x3} Manat sizin endiriminiz bu qeder teskil edir : Malin deyeri - ${y3} Manat `
+        }
+        else{
+              msj.innerHTML = `sehf `
+        }
+
+
+        }
+    </script>
+    
+</body>
+</html>

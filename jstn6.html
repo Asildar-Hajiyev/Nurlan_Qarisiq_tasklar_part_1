@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Avtomobil Kirayesi</h2>
+    <label for="yas">Yasinizi qeyd edin</label>
+    <input id="yas" type="number" style="margin-bottom: 10px;">
+    <br>
+    <label for="vesiqe">Suruculuk vesiqeniz varmi?</label>
+    <input id="vesiqe" type="checkbox" style="margin-bottom: 10px;">
+    <br>
+    <label for="luks">Luks Avtomobil isteyirsiniz?</label>
+    <input id="luks" type="checkbox" style="margin-bottom: 10px;" >
+    <br>
+    <label for="depozit">depozit odemeye hazirsinizmi?</label>
+    <input id="depozit" type="checkbox" style="margin-bottom: 10px;">
+    <br>
+    <button onclick="yoxla()">Yoxla</button>
+    <br>
+    <h2 id="msj"></h2>
+
+
+    
+    <script>
+
+        function yoxla(){
+
+            let yas = Number(document.getElementById('yas').value)
+            let vesiqe = document.getElementById('vesiqe').checked
+            let luks = document.getElementById('luks').checked
+            let depozit = document.getElementById('depozit').checked
+            let msj = document.getElementById('msj')
+
+            if(yas<18){
+                msj.innerHTML = `Yasiniz 18-den kicikdir, size avtomobil kiraye verilmeyecek`            
+            }
+            else if(vesiqe && luks && depozit){
+                 msj.innerHTML = `Luks avtomobil kiraye verilir, depozit alindi`
+            }
+            else if(vesiqe && luks ){
+                msj.innerHTML = `Luks avtomobil kiraye verilir,Ancaq depozit teleb olunur`
+            }
+            else if(vesiqe){
+                msj.innerHTML = `Eger depozit odemeseniz,adi avtomobil kiraye verilecek`
+            }
+            else{
+                  msj.innerHTML = "Sürücülük vəsiqəniz olmadığı üçün avtomobil kirayə verilmir."
+            }
+            
+        }
+
+
+    </script>
+</body>
+</html>

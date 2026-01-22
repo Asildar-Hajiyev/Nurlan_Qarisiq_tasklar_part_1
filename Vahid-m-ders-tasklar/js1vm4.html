@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="name">
+    <input type="text" id="sname">
+    <button onclick="yoxla()">OK</button>
+    <h1 id="salam"></h1>
+
+    <script>
+        function yoxla(){
+            let name = document.getElementById('name').value
+            let sname = document.getElementById('sname').value
+            let salam = document.getElementById('salam')
+
+            name = name.slice(0,1).toUpperCase() + name.slice(1).toLowerCase()
+            sname = sname.slice(0,1).toUpperCase() + sname.slice(1).toLowerCase()
+
+            salam.innerHTML = `Salam ${name} ${sname}`
+        }
+    </script>
+    
+</body>
+</html>

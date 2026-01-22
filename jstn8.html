@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h3>Sade Balans Sistemi</h3>
+    <h4>Balans:<span id="balans">10000</span></h4>
+    <input id="mebleg" type="number" />
+    <button onclick="elaveEt()">+ Pul artir</button>
+    <button onclick="cixart()">- Pul cixar</button>
+    <h4 id="cavab"></h4>
+
+    <script>
+      let balans = Number(document.getElementById("balans").innerHTML);
+      function elaveEt() {
+        let mebleg = Number(document.getElementById("mebleg").value);
+        let cavab = document.getElementById("cavab");
+        if (mebleg > 0) {
+          balans = balans + mebleg;
+          document.getElementById("balans").innerHTML = balans;
+          cavab.innerHTML = `balansa ${mebleg} elave olundu`;
+        }
+      }
+      function cixart() {
+        let mebleg = Number(document.getElementById("mebleg").value);
+        let cavab = document.getElementById("cavab");
+        if (mebleg > 0 && mebleg <= balans) {
+          balans = balans - mebleg;
+          document.getElementById("balans").innerHTML = balans;
+          cavab.innerHTML = `balansdan ${mebleg}  cixildi`;
+        }
+      }
+    </script>
+  </body>
+</html>

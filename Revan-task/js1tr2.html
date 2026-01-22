@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #tb1{
+            border: 1px solid black;
+
+        }
+    </style>
+</head>
+<body>
+    <div id="tb1">
+    <table id="table" cellspacing="0" cellpadding="10" border="1" align="center">1</table>
+</div>
+    <script>
+        let table = document.getElementById('table')
+        for (let i = 1; i <= 5; i++) {
+           table.innerHTML += `<tr>  `
+            for (let j = 1; j <= 5; j++) {
+                 table.innerHTML += `<td> setir${i} ve sutun${j}</td>`
+                
+            }
+            table.innerHTML += `</tr>`
+        }
+    </script>
+</body>
+</html>

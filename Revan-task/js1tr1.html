@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="say" placeholder="nece setr istediyini goster">
+    <button onclick="show()" >goster</button>
+    
+    <div id="ntc"></div>
+    <script>
+    //     let say = document.getElementById('say')
+
+    //     let cem = 0
+    //    for (let i = 0; i <= 10; i++) {        
+    //     cem += i
+    //     }
+    //     say.innerHTML = cem
+
+    //     let say = document.getElementById('say')
+
+    //    for (let i = 0; i <= 14; i++) {        
+    //        say.innerHTML += `<p> Salam </p>`
+    //     }
+    function show(){
+        let say = document.getElementById('say').value
+        let ntc = document.getElementById('ntc')
+        
+            for (let i = 1; i <= say; i++) {
+                let xett = ''
+                for(let j = 1; j <= i; j++){
+                    xett += '*'
+                }
+                
+                ntc.innerHTML += xett +'<br/>'
+            }
+
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

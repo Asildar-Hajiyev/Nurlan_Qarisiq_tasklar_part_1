@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        
+    <input type="text" id="color">
+    <button onclick="yoxla()">Ok</button>
+    <ul id="ntc"></ul>
+
+    <script>
+    function yoxla(){
+        let color = document.getElementById('color')
+        let ntc = document.getElementById('ntc')
+
+        ntc.innerHTML += `
+        <li style = "color :${color.value};">${color.value}</li>
+        `
+        if(color.value == 'white'){
+            ntc.innerHTML = ` <li style = "color :black;">${color.value}</li>`
+
+        }
+        
+    }
+
+    </script>
+
+
+
+</body>
+</html>

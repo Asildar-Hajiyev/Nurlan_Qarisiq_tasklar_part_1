@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            
+        }
+        button{
+            padding: 4px 6px;
+            background: #4BAF53;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .new_add{
+            display: flex;
+            align-items:center;
+            justify-content: center;
+            flex-direction: column;
+            margin: 20px 0 0 30px;
+            
+            padding: 12px;
+            border: 1px solid black;
+            width: 200px;
+        }
+        .inp{
+            padding:30px 0 0 30px ;
+        }
+        body{
+            display: flex;
+            align-items: start;
+            justify-content: center;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <div class="inp">
+        <input id="ad" type="text">
+        <input id="soyad" type="text">
+        <input id="ixtisas" type="text">
+        <input id="qrup" type="text">
+        <button onclick="elaveEt()">Profil Əlavə Et </button>
+    </div>
+
+    <div class="new_add">
+        <h2>Profil</h2>
+        <div>Ad: <span id="ad1"></span></div>
+        <div>Soyad: <span id="soyad1"></span></div>
+        <div>Ixtisas: <span id="ixtisas1"></span></div>
+        <div>Qrup: <span id="qrup1"></span></div>
+    </div>
+
+    <script>
+        function elaveEt(){
+            let ad = document.getElementById('ad')
+            let soyad = document.getElementById('soyad')
+            let ixtisas = document.getElementById('ixtisas')
+            let qrup = document.getElementById('qrup')
+
+            let ad1 = document.getElementById('ad1')
+            let soyad1 = document.getElementById('soyad1')
+            let ixtisas1 = document.getElementById('ixtisas1')
+            let qrup1 = document.getElementById('qrup1')
+
+            ad1.innerHTML = ` ${ad.value} `
+            soyad1.innerHTML = ` ${soyad.value} `
+            ixtisas1.innerHTML = ` ${ixtisas.value} `
+            qrup1.innerHTML = ` ${qrup.value} `
+        }
+        
+    </script>
+</body>
+</html>

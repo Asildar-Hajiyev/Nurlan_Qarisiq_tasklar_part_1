@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="n" min="1" max="5">
+    <button onclick="yoxla()">Generate</button>
+    <h1 id="random"></h1>
+
+    <script>
+        function yoxla(){
+            let n =document.getElementById('n')
+            let random =document.getElementById('random')
+            let max = +('1' + '0'.repeat(n.value))
+            let min = +('1' + '0'.repeat(n.value-1))
+            random.innerHTML = Math.floor(Math.random()*(max-min)-min)
+
+        }
+    </script>
+    
+</body>
+</html>
